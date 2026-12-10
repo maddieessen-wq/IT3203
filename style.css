@@ -95,3 +95,16 @@ nav a { display:flex; align-items:center; min-height:44px; padding:6px 8px; }
  .quiz-actions { flex-direction:column; }
  #welcome-section { padding-left:12px; }
 }
+
+/* Mobile browser comparison: stack each row instead of scrolling sideways. */
+@media (max-width: 600px) {
+ .table-wrap .browser-comparison { min-width:0; width:100%; display:block; background:transparent; }
+ .browser-comparison caption { display:block; }
+ .browser-comparison thead { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+ .browser-comparison tbody { display:block; width:100%; }
+ .browser-comparison tbody tr { display:block; margin-bottom:14px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:white; }
+ .browser-comparison td { display:grid; grid-template-columns:minmax(0, 42%) minmax(0, 1fr); gap:10px; padding:10px 12px; border:0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+ .browser-comparison td::before { content:attr(data-label); font-weight:bold; color:var(--dark); }
+ .browser-comparison td:first-child { background:var(--pink); font-weight:bold; }
+ .browser-comparison td:last-child { border-bottom:0; }
+}
