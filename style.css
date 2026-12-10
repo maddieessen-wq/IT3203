@@ -1,4 +1,4 @@
-/* IT 3203 Milestone 1: One stylesheet shared by all six pages. */
+/* IT 3203 Milestone 3: One stylesheet shared by all seven pages. */
 /* Element selectors: body, h1, a, table, etc. */
 :root { --pink:#f8dfe8; --rose:#a04d6d; --dark:#553b49; --line:#edd6df; --white:#fff; }
 * { box-sizing:border-box; }
@@ -63,3 +63,35 @@ button:disabled {opacity:.55;cursor:not-allowed}
 
 /* ID selector: styles the welcome section identified in index.html. */
 #welcome-section { border-left: 4px solid var(--rose); padding-left: 20px; }
+
+/* Milestone 3: fluid layout, accessible navigation and touch controls. */
+img { max-width:100%; height:auto; }
+main, section, .card, .concept, .about-card { min-width:0; overflow-wrap:anywhere; }
+nav a { display:flex; align-items:center; min-height:44px; padding:6px 8px; }
+.table-wrap { max-width:100%; overflow-x:auto; }
+.table-wrap table { min-width:600px; }
+.answer-option, .quiz-actions button, .question-card select, .question-card input[type=text] { min-height:44px; }
+/* Tablet: two columns and a centered, wrapping menu. */
+@media (max-width: 900px) {
+ .header-inner { justify-content:center; }
+ nav { justify-content:center; }
+ .card-grid, .concept-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .about-layout { grid-template-columns:1fr; }
+ .hero { padding:40px 24px; }
+}
+/* Phone: single column, compact spacing and large touch targets. */
+@media (max-width: 600px) {
+ .container { width:92%; }
+ .header-inner { flex-direction:column; }
+ nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:4px; }
+ nav a { justify-content:center; text-align:center; background:#fff4f8; border-radius:6px; }
+ .card-grid, .concept-grid { grid-template-columns:1fr; }
+ .hero { padding:28px 14px; margin:20px 0; }
+ h1 { font-size:2rem; }
+ .section { margin:26px 0; }
+ .card, .concept, .about-card, .note { padding:16px; }
+ .quiz-toolbar { position:static; padding:12px; gap:8px; }
+ .question-card input[type=text], .question-card select { max-width:100%; font-size:16px; }
+ .quiz-actions { flex-direction:column; }
+ #welcome-section { padding-left:12px; }
+}
